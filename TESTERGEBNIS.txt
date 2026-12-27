@@ -1,0 +1,23 @@
+test_config (test_monitor.Tests.test_config) ... ok
+test_current_sign_and_missing (test_monitor.Tests.test_current_sign_and_missing) ... ok
+test_history_and_http (test_monitor.Tests.test_history_and_http) ... ok
+test_mock_driver (test_monitor.Tests.test_mock_driver) ... ok
+test_partial_and_stale (test_monitor.Tests.test_partial_and_stale) ... ok
+test_total (test_monitor.Tests.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.530s
+
+OK
+
+JavaScript-Syntaxprüfung (node --check): OK.
+Python-Syntaxprüfung: OK.
+Browser-Gesamtprüfung: nicht möglich (Chromium-Binärdatei fehlt in Testumgebung).
+Windows-Startskripte und reale BLE-Geräte: nicht ausgeführt (Linux-Testumgebung ohne BMS).
+
+Komplettinstallation: Python- und JS-Syntaxprüfungen, sechs Monitor-Tests
+sowie Test der BatMON-Archivextraktion, Schutz vorhandener Ordner und
+Ablehnung unsicherer Archivpfade: erfolgreich.
+Der Download von GitHub und die Windows-Installation konnten hier
+nicht vollständig ausgeführt werden. Das Installationsskript lädt die
+externen Abhängigkeiten erst auf dem Windows-PC.

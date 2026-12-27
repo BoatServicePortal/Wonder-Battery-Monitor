@@ -1,0 +1,97 @@
+WONDER BATTERY MONITOR – KOMPLETTINSTALLATION & ARCHIVANLEITUNG
+=============================================================
+Für Lars / WONDERWALL – Version 1.0, Desktop-Fenster
+
+SCHNELLSTART (auch wenn C:\BatMON gelöscht wurde)
+------------------------------------------------
+1. Alle bisherigen Wonder- und BatMON-Programme beenden.
+2. ZIP vollständig direkt nach C:\WonderBatteryMonitor entpacken.
+   Nicht nach C:\BatMON entpacken!
+3. INSTALLIEREN.bat per Doppelklick starten.
+   Einmalig ist eine Internetverbindung erforderlich, wenn Abhängigkeiten
+   fehlen. Vorhandenes Python und BatMON werden weiterverwendet.
+4. Warten, bis FERTIG angezeigt wird. Bei Fehler: Meldung fotografieren.
+5. Die neue Desktop-Verknüpfung "Wonder Battery Monitor" öffnen.
+   Sie wird auch im Programmordner angelegt.
+6. Windows-Bluetooth einschalten, SMART BMS auf dem Handy schließen
+   (ggf. Bluetooth am Handy vorübergehend deaktivieren).
+7. In Bluetooth & Einrichtung Geräte suchen; die beiden unterschiedlichen
+   MAC-Adressen für BMS 1 und BMS 2 auswählen; Zuordnung speichern.
+   Kapazitäten 280 und 560 Ah prüfen. Automatik für Protokoll verwenden.
+
+Die Oberfläche öffnet als eigenes Windows-Fenster, ohne CMD-Fenster
+und ohne Browser-Tab. Minimieren lässt die Messung weiterlaufen;
+Schließen beendet die Messung.
+
+WAS DAS INSTALLATIONSSKRIPT MACHT
+---------------------------------
+- Erkennt Python 3.10+ (bevorzugt Python 3.12).
+- Wenn C:\BatMON fehlt: lädt den offiziellen BatMON-Quellcode von GitHub,
+  speichert ihn als BatMON-Quelle.zip im Wonder-Programmordner und entpackt
+  ihn nach C:\BatMON.
+- Erstellt bei Bedarf die Python-Umgebung C:\BatMON\venv.
+- Installiert fehlende BatMON-Abhängigkeiten und pywebview.
+- Erstellt eine Windows-Desktop-Verknüpfung.
+
+Das ZIP enthält alle Wonder-Dateien und Installationsskripte. Python,
+BatMON-Quellcode und externe Python-Pakete sind nicht vorinstalliert
+enthalten. Sie werden bei Bedarf verwendet bzw. heruntergeladen.
+Beim ersten Download verwendet das Skript den master-Quellstand des
+offiziellen BatMON-Repositorys. Ein gespeichertes BatMON-Quelle.zip wird
+beim späteren Neuaufsetzen verwendet, statt erneut master zu laden.
+Ein vorhandener nicht leerer unvollständiger BatMON-Ordner wird nicht
+überschrieben: Bitte vorher sichern/umbenennen.
+Keine Internetverbindung für normale Messungen notwendig.
+
+MANUELLE WIEDERHERSTELLUNG (wenn das Skript nicht funktioniert)
+------------------------------------------------------------
+Python fehlt: https://www.python.org/downloads/windows/
+Python 3.12 für Windows installieren (Add python.exe to PATH aktivieren).
+
+BatMON manuell herunterladen:
+https://github.com/fl4p/batmon-ha/archive/refs/heads/master.zip
+Die ZIP-Datei vollständig so entpacken, dass C:\BatMON\main.py und
+C:\BatMON\bmslib vorhanden sind. Keine verschachtelten Ordner.
+
+CMD öffnen und die folgenden Befehle einzeln ausführen:
+  cd /d C:\BatMON
+  python -m venv venv
+  venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Im Ordner C:\WonderBatteryMonitor anschließend Setup-Fenster.bat
+ausführen. Bei fehlender WebView2 Runtime:
+https://developer.microsoft.com/microsoft-edge/webview2/
+Dort den Microsoft Evergreen Runtime Installer wählen.
+Alternativ Start-Wonder.bat starten: CMD und Browser nutzen.
+Weboberfläche: http://127.0.0.1:8765/
+
+SICHERUNG / ARCHIV
+------------------
+Dieses ZIP dauerhaft aufbewahren. Um auch deine persönlichen Daten
+und die künftig verwendete BatMON-Version zu sichern, zusätzlich
+bei beendetem Programm diese Dateien/Ordner sichern:
+- C:\WonderBatteryMonitor\data\settings.json
+- C:\WonderBatteryMonitor\data\history.sqlite3
+- C:\WonderBatteryMonitor\BatMON-Quelle.zip (falls heruntergeladen)
+- optional: den BatMON-Quellordner (ohne venv), falls bereits vorhanden.
+Die Python-Umgebung sollte bei Neuinstallation neu erstellt werden;
+für eine vollständig offlinefähige Installation wären zusätzlich ein
+Python-Installer, WebView2 und alle Python-Wheels separat erforderlich.
+Dieses Archiv ist keine vollständig offlinefähige Installation.
+
+Das Paket enthält absichtlich keine persönlichen Messwerte. Beim
+Entpacken in den bisherigen Programmordner wird data nicht überschrieben.
+Wenn du einen neuen Ordner benutzt, kopiere deine gesicherten Daten
+bei beendetem Programm in dessen data-Unterordner.
+
+BEDIENUNG UND FEHLER
+-------------------
+README.txt: alle Monitor-Funktionen, Berechnungen, Bluetooth-Diagnose.
+Anleitung-Fenster.txt: Fenstererweiterung, Start und WebView2.
+TESTERGEBNIS.txt: bisherige Softwaretests und Einschränkungen.
+data\wonder-window.log: Fehlermeldungen des Desktop-Fensters.
+BMS-Daten werden nur gelesen, Schutzparameter nicht verändert.
+Gesamtlivewerte erst, wenn beide BMS gültige Daten liefern.
+
+Hinweis: Windows-Installation, Hardware-Bluetooth und WebView2 können
+in der Entwicklungsumgebung nicht direkt getestet werden.

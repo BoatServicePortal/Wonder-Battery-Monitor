@@ -1,0 +1,31 @@
+Wonder Battery Monitor — Fenstererweiterung für Windows
+
+Diese Erweiterung benötigt die bereits funktionierende Installation.
+Sie ersetzt keine bestehenden Dateien von Wonder Battery Monitor und
+verändert weder Einstellungen noch die Messwert-Historie.
+
+1. Alte Wonder-Anwendung im schwarzen CMD-Fenster mit STRG+C beenden.
+2. ZIP vollständig entpacken, direkt in den vorhandenen Ordner, in dem
+   monitor.py, Start-Wonder.bat und der Unterordner web liegen.
+3. Setup-Fenster.bat EINMAL per Doppelklick ausführen. Internetzugang
+   ist für die Installation der zusätzlichen Python-Bibliothek nötig.
+4. Danach die neu erstellte Verknüpfung Wonder Battery Monitor auf
+   dem Desktop (oder im Programmordner) doppelklicken.
+
+Ab dann erscheint nur das eigene Anwendungsfenster. Kein CMD-Fenster
+und kein separater Browser-Tab. Das Fenster verwendet Microsoft Edge
+WebView2, die bisherige Weboberfläche und denselben lokalen Messdienst.
+Der Server bleibt intern auf 127.0.0.1:8765 erreichbar.
+
+Mit dem X rechts oben wird der Messdienst beendet. Bluetooth wird beim
+Beenden freigegeben; die Historie wächst nur während der Laufzeit.
+Minimieren lässt die Messung weiterlaufen.
+Bei Fehlern: data\wonder-window.log (im vorhandenen Programmordner).
+Die alte Start-Wonder.bat bleibt als Alternative verfügbar.
+
+Falls Edge WebView2 Runtime fehlt (auf Windows 10/11 häufig bereits
+installiert): offiziellen Evergreen Runtime Installer verwenden:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+Die Python-/BatMON-Installation, Datenbank und Einstellungen bleiben
+bestehen. Kein Emulator. Keine neue Schnittstelle zum BMS.
